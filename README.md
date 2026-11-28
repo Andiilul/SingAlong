@@ -27,21 +27,21 @@ SingAlong is in early development. Playback synchronization and fullscreen behav
 <table>
   <tr>
     <td width="50%" align="center">
-      <img src="docs/images/ss1.png" alt="Placeholder for the desktop overlay screenshot" width="100%">
+      <img src="docs/images/screenshots/ss1.png" alt="" width="100%">
       <br><strong>Desktop overlay</strong>
     </td>
     <td width="50%" align="center">
-      <img src="docs/images/ss2.png" alt="Placeholder for the in-game overlay screenshot" width="100%">
+      <img src="docs/images/screenshots/ss2.png" alt="" width="100%">
       <br><strong>In-game overlay</strong>
     </td>
   </tr>
   <tr>
     <td width="50%" align="center">
-      <img src="docs/images/ss3.png" alt="Placeholder for the appearance settings screenshot" width="100%">
+      <img src="docs/images/screenshots/ss3.png" alt="" width="100%">
       <br><strong>Make it yours</strong>
     </td>
     <td width="50%" align="center">
-      <img src="docs/images/ss4.png" alt="Placeholder for the position and size settings screenshot" width="100%">
+      <img src="docs/images/screenshots/ss4.png" alt="" width="100%">
       <br><strong>Your screen, your layout</strong>
     </td>
   </tr>
@@ -49,14 +49,14 @@ SingAlong is in early development. Playback synchronization and fullscreen behav
 
 ## Features
 
-| | What you get |
-| --- | --- |
-| **Follow the song** | Current and upcoming lyric lines, smooth transitions, and a music-note indicator during marked instrumental gaps. |
-| **Control playback** | Play/pause, previous/next, a seek slider, and one-click re-sync. Hide the controller when you want a simpler overlay. |
-| **Make it yours** | Separate background and text colors and opacity, plus optional hover fading. |
-| **Choose your layout** | Monitor selection, screen anchors, padding, lyric font size, and panel width with automatic height. |
-| **Keep playing** | Click-through interaction and automatic Game Mode for detected fullscreen windows. |
-| **Keep it handy** | Hide/show hotkey, tray controls, custom settings, and English/Indonesian localization. |
+|                        | What you get                                                                                                          |
+| ---------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| **Follow the song**    | Current and upcoming lyric lines, smooth transitions, and a music-note indicator during marked instrumental gaps.     |
+| **Control playback**   | Play/pause, previous/next, a seek slider, and one-click re-sync. Hide the controller when you want a simpler overlay. |
+| **Make it yours**      | Separate background and text colors and opacity, plus optional hover fading.                                          |
+| **Choose your layout** | Monitor selection, screen anchors, padding, lyric font size, and panel width with automatic height.                   |
+| **Keep playing**       | Click-through interaction and automatic Game Mode for detected fullscreen windows.                                    |
+| **Keep it handy**      | Hide/show hotkey, tray controls, custom settings, and English/Indonesian localization.                                |
 
 ## Get started
 
@@ -78,15 +78,15 @@ If a selected monitor is disconnected, the overlay falls back to the primary dis
 
 ## Controls
 
-| Control | Action |
-| --- | --- |
-| Hamburger button | Open settings |
-| Re-sync button | Reload Spotify detection, timing, and lyrics |
-| Chevron beside re-sync | Hide or show playback controls |
-| Playback buttons & timeline | Previous/next, play/pause, and seek |
-| Ctrl + Alt + H | Hide or show the overlay; synchronization continues |
-| Ctrl + Alt + Q | Exit SingAlong immediately |
-| Tray menu | Open settings, hide/show, restore position, or exit |
+| Control                     | Action                                              |
+| --------------------------- | --------------------------------------------------- |
+| Hamburger button            | Open settings                                       |
+| Re-sync button              | Reload Spotify detection, timing, and lyrics        |
+| Chevron beside re-sync      | Hide or show playback controls                      |
+| Playback buttons & timeline | Previous/next, play/pause, and seek                 |
+| Ctrl + Alt + H              | Hide or show the overlay; synchronization continues |
+| Ctrl + Alt + Q              | Exit SingAlong immediately                          |
+| Tray menu                   | Open settings, hide/show, restore position, or exit |
 
 The **−** button closes settings while the overlay keeps running. The overlay power button and the taskbar's **Close window** command ask for confirmation before exiting the whole app. Exit from the tray or Ctrl + Alt + Q closes it immediately.
 
@@ -121,9 +121,9 @@ See [CHANGELOG.md](CHANGELOG.md) for the full development history.
 
 ## Downloads
 
-| No. | Release | Link |
-| --- | --- | --- |
-| 1 | v0.1.0 · Windows x64 | [Download installer](https://github.com/Andiilul/SingAlong/releases/download/v0.1.0/SingAlong-0.1.0.exe) |
-| 2 | v0.2.0 · Windows x64 | [Download installer](https://github.com/Andiilul/SingAlong/releases/download/v0.1.0/SingAlong-0.2.0.exe) |
+| No. | Release              | Link                                                                                                     |
+| --- | -------------------- | -------------------------------------------------------------------------------------------------------- |
+| 1   | v0.1.0 · Windows x64 | [Download installer](https://github.com/Andiilul/SingAlong/releases/download/v0.1.0/SingAlong-0.1.0.exe) |
+| 2   | v0.2.0 · Windows x64 | [Download installer](https://github.com/Andiilul/SingAlong/releases/download/v0.1.0/SingAlong-0.2.0.exe) |
 
 Browse [all releases](https://github.com/Andiilul/SingAlong/releases) for release notes and other versions.
