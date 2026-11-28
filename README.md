@@ -5,7 +5,7 @@
   <p>A customizable Spotify lyric overlay for Windows.<br>Follow every line, preview what comes next, and keep singing while you play.</p>
   <p><strong>Windows</strong> &nbsp;·&nbsp; <strong>Spotify Desktop</strong> &nbsp;·&nbsp; <strong>English & Bahasa Indonesia</strong></p>
   <p>
-    <a href="#downloads">Download</a> &nbsp;·&nbsp;
+    <a href="https://github.com/Andiilul/SingAlong/releases">Download</a> &nbsp;·&nbsp;
     <a href="#screenshots">Screenshots</a> &nbsp;·&nbsp;
     <a href="#features">Features</a> &nbsp;·&nbsp;
     <a href="https://github.com/Andiilul/SingAlong/issues">Report a bug</a>
@@ -60,7 +60,7 @@ SingAlong is in early development. Playback synchronization and fullscreen behav
 
 ## Get started
 
-1. Download a Windows installer from [Downloads](#downloads) and install SingAlong.
+1. Download a Windows installer from [GitHub Releases](https://github.com/Andiilul/SingAlong/releases) and install SingAlong.
 2. Open Spotify Desktop and play a song.
 3. Open SingAlong. The overlay appears and looks for synchronized lyrics.
 4. Click the hamburger button to customize the overlay.
@@ -108,6 +108,14 @@ The [beta testing checklist (Indonesian)](BETA_TESTING.md) includes test scenari
 
 ## Changelog
 
+### 0.3.1 — November 28, 2026
+
+- Custom installer with SingAlong's dark/lavender palette, a frameless header, and custom navigation and dialogs.
+- Installation scope and folder selection, progress, and a finish page with an option to launch SingAlong.
+- Sharper installer text and icons on displays with scaling enabled.
+- Exit button moved to the overlay with a custom, localized confirmation dialog.
+- Fixed installer generation failures caused by the previous NSIS theme.
+
 ### 0.1.0 — November 18, 2026
 
 - Spotify lyric overlay with current and next lines, a local font, and lyric transitions.
@@ -118,12 +126,3 @@ The [beta testing checklist (Indonesian)](BETA_TESTING.md) includes test scenari
 - Custom toolbar, tray integration, shortcuts, and exit confirmation.
 
 See [CHANGELOG.md](CHANGELOG.md) for the full development history.
-
-## Downloads
-
-| No. | Release              | Link                                                                                                     |
-| --- | -------------------- | -------------------------------------------------------------------------------------------------------- |
-| 1   | v0.1.0 · Windows x64 | [Download installer](https://github.com/Andiilul/SingAlong/releases/download/v0.1.0/SingAlong-0.1.0.exe) |
-| 2   | v0.2.0 · Windows x64 | [Download installer](https://github.com/Andiilul/SingAlong/releases/download/v0.1.0/SingAlong-0.2.0.exe) |
-
-Browse [all releases](https://github.com/Andiilul/SingAlong/releases) for release notes and other versions.
