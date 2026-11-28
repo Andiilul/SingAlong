@@ -1,194 +1,112 @@
-# SingAlong
+<div align="center">
+  <img src="singalong-icon.png" alt="SingAlong icon" width="96" height="96">
+  <h1>SingAlong</h1>
+  <p><strong>Your lyrics. Above the game.</strong></p>
+  <p>A customizable Spotify lyric overlay for Windows.<br>Follow every line, preview what comes next, and keep singing while you play.</p>
+  <p><strong>Windows</strong> &nbsp;·&nbsp; <strong>Spotify Desktop</strong> &nbsp;·&nbsp; <strong>English & Bahasa Indonesia</strong></p>
+  <p>
+    <a href="#downloads">Download</a> &nbsp;·&nbsp;
+    <a href="#screenshots">Screenshots</a> &nbsp;·&nbsp;
+    <a href="#features">Features</a> &nbsp;·&nbsp;
+    <a href="https://github.com/Andiilul/SingAlong/issues">Report a bug</a>
+  </p>
+  <sub>Created by <a href="https://github.com/Andiilul">Andiilul</a> · 2026</sub>
+</div>
 
-SingAlong displays synchronized Spotify Desktop lyrics in a customizable Windows overlay. Follow the current line and preview the next while gaming or using other apps.
+---
 
-The current development version is **0.3.1**. Playback synchronization and fullscreen focus handling are still being refined.
+## Sing along without switching windows
 
-## Getting started
+SingAlong keeps synchronized lyrics visible above your apps, so you can follow the music while gaming, working, or browsing. It opens directly as an overlay, with settings just a click away.
 
-Use Windows 10 version 1809 or later, Spotify Desktop, Node.js 22.12 or later, and npm. Internet access is required to download dependencies and fetch lyrics.
+SingAlong is in early development. Playback synchronization and fullscreen behavior are still being refined.
 
-Run these commands from the project folder in PowerShell.
+## Screenshots
 
-```powershell
-npm.cmd install
-npm.cmd start
-```
-
-Use `npm.cmd ci` for a clean installation following the dependency lockfile.
-
-Start a song in Spotify Desktop. SingAlong opens the overlay immediately and searches LRCLIB for synchronized lyrics. If no matching synchronized lyrics are available, it displays “No Lyrics Available for this song”.
+<!-- Replace the four image src values below with your own screenshot paths, for example docs/images/overlay.png. -->
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/images/ss1.png" alt="Placeholder for the desktop overlay screenshot" width="100%">
+      <br><strong>Desktop overlay</strong>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/images/ss2.png" alt="Placeholder for the in-game overlay screenshot" width="100%">
+      <br><strong>In-game overlay</strong>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/images/ss3.png" alt="Placeholder for the appearance settings screenshot" width="100%">
+      <br><strong>Make it yours</strong>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/images/ss4.png" alt="Placeholder for the position and size settings screenshot" width="100%">
+      <br><strong>Your screen, your layout</strong>
+    </td>
+  </tr>
+</table>
 
 ## Features
 
-Want to help test a beta? Follow the [user testing checklist (Indonesian)](BETA_TESTING.md) and use its bug report template.
+| | What you get |
+| --- | --- |
+| **Follow the song** | Current and upcoming lyric lines, smooth transitions, and a music-note indicator during marked instrumental gaps. |
+| **Control playback** | Play/pause, previous/next, a seek slider, and one-click re-sync. Hide the controller when you want a simpler overlay. |
+| **Make it yours** | Separate background and text colors and opacity, plus optional hover fading. |
+| **Choose your layout** | Monitor selection, screen anchors, padding, lyric font size, and panel width with automatic height. |
+| **Keep playing** | Click-through interaction and automatic Game Mode for detected fullscreen windows. |
+| **Keep it handy** | Hide/show hotkey, tray controls, custom settings, and English/Indonesian localization. |
 
-- Current and next lyric lines with a short fade and slide animation.
-- Timeline slider with elapsed time and duration.
-- Previous track, play/pause, and next track controls.
-- Anchor-based overlay positioning, click-through interaction, and reduced opacity on hover.
-- Independent background and lyric text colors and opacity.
-- Automatic Game Mode when a fullscreen window receives focus.
-- Re-sync button and a toggle to hide playback controls.
-- System tray menu, custom settings toolbar, and exit confirmation.
-- English and Indonesian interface languages, switchable in settings.
+## Get started
 
-## Using the overlay
+1. Download a Windows installer from [Downloads](#downloads) and install SingAlong.
+2. Open Spotify Desktop and play a song.
+3. Open SingAlong. The overlay appears and looks for synchronized lyrics.
+4. Click the hamburger button to customize the overlay.
 
-Click **☰** to open settings. **Background** controls panel color and opacity. **Teks** controls lyric color and opacity. Changes apply immediately. Settings and position reset when the app restarts.
+**Requirements:** Windows 10 version 1809 or later, Spotify Desktop, and internet access to fetch lyrics. Once a song's lyrics are loaded, synchronization uses local playback information. There is currently no permanent lyric cache.
 
-Choose **English** or **Bahasa Indonesia** using the language selector. The selection is applied to the interface, tray menu, and exit dialog immediately and remembered between sessions. Song metadata and lyric content retain their original language.
+## Make it yours
 
-Use **Position** in settings to choose a horizontal anchor (Left, Middle, Right) and a vertical anchor (Top, Middle, Bottom). Enter padding in pixels from the selected edges. Padding is disabled for centered axes, and both padding inputs are hidden when both anchors are Middle. Positions are measured from the selected monitor’s full screen edges to the visible lyric panel. Zero padding places the panel at the screen edge, including the taskbar area. To reset the position, use the restore position command in the tray menu.
+- **Background & Text:** adjust colors and opacity independently.
+- **Position:** select a monitor, choose horizontal and vertical anchors, and set padding from the screen edges. Zero padding places the panel at the selected edge; centered axes do not use padding.
+- **Size:** adjust the main lyric font from 18–48 px and change panel width. The upcoming line uses a smaller font, and height follows the content. Reset sizes restores the defaults.
+- **Language:** switch between English and Bahasa Indonesia. The language selection is remembered after restarting; other appearance and position settings currently apply for the session.
+
+If a selected monitor is disconnected, the overlay falls back to the primary display. Settings appear above the overlay.
+
+## Controls
 
 | Control | Action |
 | --- | --- |
-| ☰ | Open settings |
-| ↻ | Restart Spotify detection, playback clock, and lyric lookup |
-| ⌄ / ⌃ beside re-sync | Hide or show playback controls |
-| ⏮ / ⏭ | Request the previous or next Spotify track |
-| ▶ / ⏸ | Resume or pause Spotify |
-| Timeline slider | Request a new playback position when released |
-| Ctrl + Alt + H | Hide or show the overlay without stopping synchronization |
+| Hamburger button | Open settings |
+| Re-sync button | Reload Spotify detection, timing, and lyrics |
+| Chevron beside re-sync | Hide or show playback controls |
+| Playback buttons & timeline | Previous/next, play/pause, and seek |
+| Ctrl + Alt + H | Hide or show the overlay; synchronization continues |
 | Ctrl + Alt + Q | Exit SingAlong immediately |
+| Tray menu | Open settings, hide/show, restore position, or exit |
 
-Playback buttons and seeking depend on the controls Spotify exposes to Windows. Game Mode locks playback interaction so clicks pass through to the game. Hover fading remains available.
+The **−** button closes settings while the overlay keeps running. The overlay power button and the taskbar's **Close window** command ask for confirmation before exiting the whole app. Exit from the tray or Ctrl + Alt + Q closes it immediately.
 
-Game Mode ends when focus returns to a regular window. Other fullscreen apps can also trigger it.
+Game Mode activates when a fullscreen window is detected in the foreground and locks overlay playback/settings interaction so clicks pass through to the game. Leave fullscreen focus to use those controls. Global shortcuts may be unavailable if another app uses them; tray actions remain available.
 
-Choose a display from the **Monitor** dropdown. If it is disconnected, the overlay returns to the primary monitor. **Size** controls lyric font size (18–48 px) and panel width using sliders or numeric inputs. The next line uses 75% of the main font size. Height adapts to content while preserving the anchor; **Reset sizes** restores defaults. The tray menu also provides Hide/Show if the hotkey is unavailable.
+## Where do the lyrics come from?
 
-## Closing settings and exiting
+SingAlong reads the current song and playback position from Spotify's Windows media session, then searches [LRCLIB](https://lrclib.net) for timestamped lyrics. It does not retrieve lyrics from Spotify's lyric panel or use Spotify's Web API.
 
-The **−** button closes settings while the overlay remains active and SingAlong stays visible in the taskbar.
+**Spotify and SingAlong can show different lyric availability.** A song may have lyrics in one service and not the other. Availability and timing depend on LRCLIB and the matching recording; live, remix, slowed, and other versions may not have a suitable match. If synchronized lyrics cannot be found, the overlay displays **“No Lyrics Available for this song.”**
 
-The overlay power button or the taskbar's **Close window** command opens a custom “Close SingAlong?” confirmation. Choose **Yes** to exit the entire app or **No** to cancel.
+Current playback detection targets **Spotify Desktop**. Browser players and other music apps are not officially supported yet. Fullscreen visibility and Alt+Tab behavior can vary by game and still need testing.
 
-To exit immediately, choose **Keluar dari SingAlong** in the tray menu or press **Ctrl + Alt + Q**. Exiting stops the Windows media helper.
+## Help test SingAlong
 
-## Building a Windows installer
+Found incorrect lyrics, a timing issue, or an overlay problem? [Open an issue](https://github.com/Andiilul/SingAlong/issues) with your app version, Windows version, and steps to reproduce. For lyric issues, include the song title and artist. Screenshots or a short recording help.
 
-Set the installer version in `build/config.json`.
-
-```json
-{
-  "version": "0.2.0"
-}
-```
-
-Then run on Windows.
-
-```powershell
-npm.cmd run build:installer
-```
-
-The x64 NSIS installer is written to:
-
-```text
-build/app/0.2.0/SingAlong-0.2.0.exe
-```
-
-Change the configured version for each new build. Versions must use canonical `major.minor.patch` format, such as `0.1.0` or `0.2.1`. An existing version directory blocks another build, including concurrent builds and retries after a failed build. After a failure, inspect `build-status.json` in that directory. To intentionally retry the same version, remove that failed output directory first.
-
-The configured version is applied to the packaged app. The source package.json and lockfile keep their development version. Generated output is ignored by Git.
-
-The installer uses a custom WPF interface with the SingAlong dark/lavender palette, creator credits, and a GitHub link. It supports per-user or all-users installation and an editable destination folder. All-users installation requests Windows administrator permission. The UI invokes an embedded NSIS engine silently.
-
-The wizard renders text and icons directly and declares per-monitor DPI awareness. Building it requires the Windows .NET Framework compiler and WPF assemblies. Windows 10 version 1809 and later include a compatible .NET Framework runtime.
-
-The NSIS engine and intermediate files are stored in the version folder's `engine/` subdirectory. Distribute the top-level `SingAlong-{version}.exe`, which contains the engine. The uninstaller retains the standard NSIS interface.
-
-Build tools may require internet access on the first run. The current build produces an unsigned installer.
-
-## How it works
-
-SingAlong reads Spotify's Windows Media Control session and searches [LRCLIB](https://lrclib.net/docs) using track metadata. A local playback clock advances between Windows snapshots and reconciles playback state and timeline updates.
-
-Seek, play, pause, previous, and next requests go through Windows media controls. Electron manages the UI, and Windows PowerShell helpers read and control the session and detect foreground fullscreen windows.
-
-## Current limitations
-
-- Playback detection currently targets Spotify Desktop.
-- Lyric availability and timing depend on LRCLIB and the matching recording.
-- Windows media updates can delay playback state and timeline changes.
-- Fullscreen and Alt+Tab behavior still needs testing across different games.
-- Live playback controls and synchronization need further testing with Spotify.
-- Global shortcuts may be unavailable if another app uses the same combination.
-- Settings and overlay position are stored for the current session only.
-
-## Development
-
-```powershell
-npm.cmd run check
-```
-
-This checks JavaScript syntax. Spotify interaction, fullscreen behavior, and visual layout are verified separately on Windows.
-
-| File | Purpose |
-| --- | --- |
-| main.js | Electron windows, settings state, shortcuts, tray, and IPC |
-| preload.js | Overlay updates and interaction |
-| overlay.html, overlay.css | Overlay layout and styling |
-| controls.html, controls.css, controls-preload.js | Settings and custom toolbar |
-| playback.js | Media snapshots, lyric requests, and playback controls |
-| playback-clock.js | Local playback position |
-| lyrics.js | LRCLIB search and LRC parsing |
-| spotify.ps1 | Spotify session access through Windows Media Control |
-| fullscreen.ps1 | Foreground fullscreen detection |
-| build/config.json | Installer version |
-| build/installer.js | Version validation, output reservation, and installer build |
-| build/Wizard.cs, build/wizard.xaml | Custom Windows installer interface and installation flow |
-| build/wizard.js, build/wizard.manifest | Wizard compilation and Windows DPI declaration |
-
-The local lyric font is loaded from `font/Spotify-Font.ttf`. The supplied file identifies itself as Gotham Bold.
+The [beta testing checklist (Indonesian)](BETA_TESTING.md) includes test scenarios, expected results, and a bug-report template.
 
 ## Changelog
-
-### Unreleased
-
-- Monitor selection with fallback to the primary display.
-- Ctrl + Alt + H and tray actions to hide/show the overlay.
-- Font size and panel width controls, automatic height, and size reset.
-
-### 0.3.1 — November 18, 2026
-
-- Fully custom WPF installer with a frameless header, custom buttons, install scope and folder selection, progress, finish page, and cancellation dialog.
-- Live text and vector graphics with per-monitor DPI awareness.
-- A silent NSIS installation engine embedded once in the distributable. Intermediate files remain in the engine subfolder.
-- Creator credits and GitHub links in the installer and app settings.
-- Move the exit button to the overlay and use a custom localized exit confirmation.
-- Reserve the final installer name until the wizard and embedded payload are ready.
-- UI compilation and preview navigation were verified. Full installation still needs end-to-end testing; the uninstaller retains the standard NSIS interface.
-
-### 0.3.0 — November 18, 2026
-
-- Horizontal and vertical anchors with synchronized padding sliders and number inputs.
-- Position the visible panel against full screen edges, with live padding updates.
-- Disable padding for centered axes and hide both padding controls when both axes are centered.
-- Remove dragging, Ctrl + Alt + L, automatic overlay resizing, and background blur.
-- Use aligned React Icons for sync, controller visibility, and menu buttons.
-- Keep settings above the overlay.
-
-### 0.2.2 — November 18, 2026
-
-- Embed the SingAlong icon in Windows executables, installers, uninstallers, and shortcuts.
-
-### 0.2.1 — November 18, 2026
-
-- Explicit transparent overlay background and automatic window height matching the panel.
-- Apply the Windows Acrylic backdrop only when the blur option changes.
-
-### 0.2.0 — November 18, 2026
-
-- English and Indonesian localization with a saved language preference.
-- Electron runtime locales limited to English and Indonesian for future installers.
-- Configurable Windows installer builds with per-version output and duplicate build protection.
-- Acrylic background blur on Windows 11 build 22621 or later.
-- Re-sync button to restart Spotify detection, playback timing, and lyric lookup.
-- Playback control visibility toggle beside re-sync.
-- Metadata and timeline consistency checks during rapid track changes.
-- Debounced lyric requests and validation to discard outdated responses.
-- Lyric candidates restricted to a maximum duration difference of three seconds.
 
 ### 0.1.0 — November 18, 2026
 
@@ -199,18 +117,13 @@ The local lyric font is loaded from `font/Spotify-Font.ttf`. The supplied file i
 - Independent background and text color and opacity settings.
 - Custom toolbar, tray integration, shortcuts, and exit confirmation.
 
-Live synchronization, playback controls, and fullscreen Alt+Tab behavior still need further testing.
-
-See [CHANGELOG.md](CHANGELOG.md) for the full history.
+See [CHANGELOG.md](CHANGELOG.md) for the full development history.
 
 ## Downloads
 
 | No. | Release | Link |
 | --- | --- | --- |
 | 1 | v0.1.0 · Windows x64 | [Download installer](https://github.com/Andiilul/SingAlong/releases/download/v0.1.0/SingAlong-0.1.0.exe) |
-| --- | --- | --- |
 | 2 | v0.2.0 · Windows x64 | [Download installer](https://github.com/Andiilul/SingAlong/releases/download/v0.1.0/SingAlong-0.2.0.exe) |
-
-
 
 Browse [all releases](https://github.com/Andiilul/SingAlong/releases) for release notes and other versions.
