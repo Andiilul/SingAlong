@@ -42,7 +42,7 @@ SingAlong is in early development. Playback synchronization and fullscreen behav
     </td>
     <td width="50%" align="center">
       <img src="docs/images/screenshots/ss4.png" alt="" width="100%">
-      <br><strong>Your screen, your layout</strong>
+      <br><strong>You know this part!</strong>
     </td>
   </tr>
 </table>
