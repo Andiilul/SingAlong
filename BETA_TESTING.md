@@ -88,6 +88,13 @@ M01    | Tidak diuji | Hanya punya satu monitor
 
 **Perilaku versi saat ini:** pilihan bahasa disimpan. Pengaturan tampilan, ukuran, monitor, dan posisi masih kembali ke default setelah restart; catat sebagai masukan jika kamu ingin pengaturan ini ikut disimpan.
 
+### Posisi bebas
+
+- Aktifkan Posisi bebas di bagian Position: semua anchor dan padding harus nonaktif, sementara tombol Pindahkan aktif.
+- Sebelum menekan Pindahkan, overlay tidak boleh bisa digeser. Setelah ditekan, gunakan handle khusus untuk memindahkan overlay; ukuran tidak boleh bertambah meski digeser berulang.
+- Tekan Selesai atau Esc: posisi kembali terkunci. Memasuki Game Mode atau menutup settings juga mengunci pemindahan.
+- Nonaktifkan Posisi bebas: anchor dan padding kembali berfungsi. Periksa nomor versi pada overlay sesuai versi yang diuji.
+
 ## 5. Multi-monitor — opsional
 
 | ID | Yang dilakukan | Hasil yang diharapkan |

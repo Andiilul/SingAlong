@@ -64,10 +64,14 @@ window.addEventListener('DOMContentLoaded', () => {
       width.max = settings.sizeLimits.maxWidth;
     }
     document.getElementById('hide-shortcut').textContent = settings.hideShortcutAvailable ? translations.hideShortcut : translations.hideShortcutUnavailable;
+    for (const id of ['horizontalAnchor', 'verticalAnchor']) document.getElementById(id).disabled = settings.freePositioning;
+    const moveButton = document.getElementById('move-overlay');
+    moveButton.disabled = !settings.freePositioning;
+    moveButton.dataset.i18n = settings.moveMode ? 'finishMoving' : 'moveOverlay';
     const middleX = settings.horizontalAnchor === 'middle';
     const middleY = settings.verticalAnchor === 'middle';
-    document.querySelector('#horizontalPadding').disabled = middleX;
-    document.querySelector('#verticalPadding').disabled = middleY;
+    document.querySelector('#horizontalPadding').disabled = settings.freePositioning || middleX;
+    document.querySelector('#verticalPadding').disabled = settings.freePositioning || middleY;
     document.querySelector('#horizontalPadding').max = settings.positionLimits.horizontalPadding;
     document.querySelector('#verticalPadding').max = settings.positionLimits.verticalPadding;
     for (const axis of ['horizontal', 'vertical']) {
@@ -94,6 +98,7 @@ window.addEventListener('DOMContentLoaded', () => {
       }
     }
   });
+  document.querySelector('#move-overlay').addEventListener('click', () => ipcRenderer.send('toggle-overlay-move'));
   document.querySelector('#reset-size').addEventListener('click', () => ipcRenderer.send('reset-overlay-size'));
   document.querySelector('#dismiss-settings').addEventListener('click', () => ipcRenderer.send('dismiss-settings'));
   document.querySelector('#github-credit').addEventListener('click', () => ipcRenderer.send('open-github-credit'));

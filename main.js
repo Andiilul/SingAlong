@@ -13,6 +13,7 @@ const overlaySettings = {
   textColor: '#ffffff',
   backgroundColor: '#0e0f16',
   allowClickThrough: true,
+  freePositioning: false,
   horizontalAnchor: 'middle',
   verticalAnchor: 'bottom',
   horizontalPadding: 40,
@@ -71,6 +72,9 @@ app.whenReady().then(async () => {
   let gameMode = false;
   let overMenu = false;
   let lyricsBounds;
+  let moveMode = false;
+  let dragStart = null;
+  let freePosition = null;
   let overLyrics = false;
   const focusRecoveryTimers = new Set();
   let fullscreenEndedAt = 0;
@@ -135,6 +139,7 @@ app.whenReady().then(async () => {
 
   function toggleOverlay() {
     if (confirmingClose) return;
+    setMoveMode(false);
     overlayHidden = !overlayHidden;
     if (overlayHidden) overlay.hide();
     else revealOverlay();
@@ -164,13 +169,18 @@ app.whenReady().then(async () => {
     const content = overlay.getContentBounds();
     const panelX = (lyricsBounds?.left ?? 0) + content.x - bounds.x;
     const panelY = (lyricsBounds?.top ?? 0) + content.y - bounds.y;
-    const x = area.x + offset(overlaySettings.horizontalAnchor, overlaySettings.horizontalPadding, limits.horizontalPadding) - panelX;
-    const y = area.y + offset(overlaySettings.verticalAnchor, overlaySettings.verticalPadding, limits.verticalPadding) - panelY;
+    let x = area.x + offset(overlaySettings.horizontalAnchor, overlaySettings.horizontalPadding, limits.horizontalPadding) - panelX;
+    let y = area.y + offset(overlaySettings.verticalAnchor, overlaySettings.verticalPadding, limits.verticalPadding) - panelY;
+    if (overlaySettings.freePositioning) {
+      x = Math.round(Math.max(area.x - panelX, Math.min(freePosition?.x ?? bounds.x, area.x + limits.horizontalPadding - panelX)));
+      y = Math.round(Math.max(area.y - panelY, Math.min(freePosition?.y ?? bounds.y, area.y + limits.verticalPadding - panelY)));
+      freePosition = { x, y };
+    }
     if (x !== bounds.x || y !== bounds.y) moveWindow(overlay, x, y);
   }
 
   function settingsState() {
-    return { ...overlaySettings, positionLimits: positionLimits(), sizeLimits: sizeLimits(), hideShortcutAvailable,
+    return { ...overlaySettings, moveMode, positionLimits: positionLimits(), sizeLimits: sizeLimits(), hideShortcutAvailable,
       monitors: screen.getAllDisplays().map(display => ({ id: String(display.id), label: display.label,
         width: Math.round(display.size.width * display.scaleFactor), height: Math.round(display.size.height * display.scaleFactor),
         primary: display.id === screen.getPrimaryDisplay().id })), ...localizationState() };
@@ -194,7 +204,38 @@ app.whenReady().then(async () => {
     if (controls && !controls.webContents.isLoading()) controls.webContents.send('settings-state', settingsState());
   });
 
+  function setMoveMode(active) {
+    if (quitting || overlay.isDestroyed()) return;
+    moveMode = Boolean(active && overlaySettings.freePositioning && !gameMode && !confirmingClose);
+    dragStart = null;
+    applyOverlayState();
+    if (controls && !controls.webContents.isLoading()) controls.webContents.send('settings-state', settingsState());
+  }
+
+  ipcMain.on('toggle-overlay-move', (event) => {
+    if (event.sender !== controls?.webContents) return;
+    if (overlayHidden) { overlayHidden = false; revealOverlay(); updateTrayLanguage(); }
+    setMoveMode(!moveMode);
+  });
+  ipcMain.on('finish-overlay-move', (event) => {
+    if (event.sender === overlay.webContents) setMoveMode(false);
+  });
+  ipcMain.on('start-overlay-drag', (event) => {
+    if (event.sender !== overlay.webContents || !moveMode || gameMode || !overlaySettings.freePositioning) return;
+    dragStart = { cursor: screen.getCursorScreenPoint(), bounds: overlay.getBounds() };
+  });
+  ipcMain.on('stop-overlay-drag', (event) => {
+    if (event.sender === overlay.webContents) dragStart = null;
+  });
+  overlay.on('blur', () => { dragStart = null; });
+
   function updateCursorHover() {
+    if (dragStart && moveMode) {
+      const cursor = screen.getCursorScreenPoint();
+      freePosition = { x: dragStart.bounds.x + cursor.x - dragStart.cursor.x,
+        y: dragStart.bounds.y + cursor.y - dragStart.cursor.y };
+      applyPosition();
+    }
     let hovered = false;
     if (lyricsBounds && overlaySettings.reduceOpacityOnHover) {
       const cursor = screen.getCursorScreenPoint();
@@ -210,14 +251,14 @@ app.whenReady().then(async () => {
   }
 
   function applyMouseMode() {
-    const ignore = gameMode || (!overMenu && overlaySettings.allowClickThrough);
+    const ignore = !moveMode && (gameMode || (!overMenu && overlaySettings.allowClickThrough));
     overlay.setIgnoreMouseEvents(ignore, { forward: true });
   }
 
   function applyOverlayState() {
     syncOverlaySize();
     applyMouseMode();
-    overlay.webContents.send('overlay-state', { ...overlaySettings, gameMode, ...localizationState() });
+    overlay.webContents.send('overlay-state', { ...overlaySettings, gameMode, moveMode, version: app.getVersion(), ...localizationState() });
     updateCursorHover();
   }
 
@@ -226,6 +267,8 @@ app.whenReady().then(async () => {
     if (!active) fullscreenEndedAt = Date.now();
     gameMode = active;
     if (active) {
+      moveMode = false;
+      dragStart = null;
       overMenu = false;
     }
     applyOverlayState();
@@ -244,6 +287,7 @@ app.whenReady().then(async () => {
     event.preventDefault();
     if (confirmingClose) return;
 
+    setMoveMode(false);
     confirmingClose = true;
     try {
       const confirmed = await new Promise((resolve, reject) => {
@@ -317,7 +361,7 @@ app.whenReady().then(async () => {
     window.setAlwaysOnTop(true, 'screen-saver');
     controls = window;
     window.on('close', (event) => void confirmExit(window, event));
-    window.on('closed', () => { controls = null; });
+    window.on('closed', () => { controls = null; setMoveMode(false); });
     try {
       await window.loadFile(path.join(__dirname, 'controls.html'));
       window.webContents.send('settings-state', settingsState());
@@ -334,6 +378,7 @@ app.whenReady().then(async () => {
 
   ipcMain.on('update-overlay-setting', (event, name, value) => {
     if (event.sender !== controls?.webContents) return;
+    if (overlaySettings.freePositioning && ['horizontalAnchor', 'verticalAnchor', 'horizontalPadding', 'verticalPadding'].includes(name)) return;
     if (['backgroundOpacity', 'textOpacity'].includes(name) && Number.isInteger(value) && value >= 0 && value <= 100) {
       overlaySettings[name] = value;
     } else if ((name === 'horizontalAnchor' && ['left', 'middle', 'right'].includes(value)) ||
@@ -343,6 +388,11 @@ app.whenReady().then(async () => {
       overlaySettings[name] = Math.min(value, positionLimits()[name]);
     } else if (name === 'monitorId' && screen.getAllDisplays().some(display => String(display.id) === value)) {
       overlaySettings.monitorId = value;
+      freePosition = null;
+      if (overlaySettings.freePositioning) {
+        const area = selectedDisplay().bounds;
+        freePosition = { x: area.x, y: area.y };
+      }
       applyPosition();
       requestedSize = '';
     } else if (name === 'fontSize' && Number.isInteger(value) && value >= 18 && value <= 48) {
@@ -351,6 +401,10 @@ app.whenReady().then(async () => {
       overlaySettings.panelWidth = value;
     } else if (['backgroundColor', 'textColor'].includes(name) && typeof value === 'string' && /^#[0-9a-f]{6}$/i.test(value)) {
       overlaySettings[name] = value;
+    } else if (name === 'freePositioning' && typeof value === 'boolean') {
+      overlaySettings.freePositioning = value;
+      freePosition = value ? { x: overlay.getBounds().x, y: overlay.getBounds().y } : null;
+      setMoveMode(false);
     } else if ((name === 'allowClickThrough' || name === 'reduceOpacityOnHover') && typeof value === 'boolean') {
       overlaySettings[name] = value;
     } else {
@@ -396,6 +450,9 @@ app.whenReady().then(async () => {
       { label: t('recoverPosition'), click: () => {
         overlayHidden = false;
         updateTrayLanguage();
+        overlaySettings.freePositioning = false;
+        freePosition = null;
+        setMoveMode(false);
         overlaySettings.horizontalAnchor = 'middle';
         overlaySettings.verticalAnchor = 'bottom';
         overlaySettings.verticalPadding = 40;

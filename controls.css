@@ -299,3 +299,15 @@ kbd {
   color: #bcb3ce;
   font-size: 12px;
 }
+
+#move-overlay {
+  padding: 8px 12px;
+  border: 1px solid #655778;
+  border-radius: 8px;
+  background: #363049;
+  color: #f5f1ff;
+  font: inherit;
+  cursor: pointer;
+}
+#move-overlay:disabled, select:disabled { opacity: 0.4; cursor: default; }
+.position-help { color: #bcb3ce; font-size: 12px; line-height: 1.5; }

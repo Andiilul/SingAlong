@@ -59,5 +59,10 @@
   "showOverlay": "Show overlay",
   "hideOverlay": "Hide overlay",
   "hideShortcut": "Ctrl + Alt + H: hide / show overlay",
-  "hideShortcutUnavailable": "Ctrl + Alt + H is unavailable. Use the tray menu to hide / show."
+  "hideShortcutUnavailable": "Ctrl + Alt + H is unavailable. Use the tray menu to hide / show.",
+  "freePositioning": "Free positioning",
+  "moveOverlay": "Move SingAlong Overlay",
+  "finishMoving": "Done",
+  "dragOverlay": "Drag here to move",
+  "moveHelp": "Enable free positioning, then use Move to unlock the drag handle. Click Done or press Esc to lock again. Moving is disabled in Game Mode."
 }

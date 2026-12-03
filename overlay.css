@@ -250,3 +250,8 @@ p {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+
+#app-version { margin-top: 5px; font: 10px "Segoe UI", sans-serif; color: var(--lyrics-next-color, #c5c2d3); opacity: 0.7; }
+#move-tools:not([hidden]) { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 26px 0 10px; }
+#move-handle { padding: 8px 12px; border: 1px dashed #bba6ff; border-radius: 8px; cursor: move; touch-action: none; color: #e4d9ff; }
+#finish-moving { padding: 8px 12px; border: 0; border-radius: 8px; background: #bba6ff; color: #211d31; cursor: pointer; }

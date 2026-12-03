@@ -4,8 +4,12 @@ Perubahan SingAlong dicatat di file ini. Versi **0.x** menandai tahap pengembang
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-03
+
 ### Ditambahkan
 
+- Mode Posisi bebas melalui pengaturan dengan tombol Pindahkan, handle geser, dan Selesai/Esc untuk mengunci; anchor dan padding dinonaktifkan saat posisi bebas aktif.
+- Nomor versi aplikasi pada overlay.
 - Ikon nada saat intro atau jeda musik yang ditandai baris kosong dalam lirik tersinkronisasi.
 - Dropdown monitor dengan fallback ke monitor utama ketika monitor dilepas.
 - Ctrl+Alt+H dan menu tray untuk menyembunyikan/menampilkan overlay tanpa menghentikan playback.

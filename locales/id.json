@@ -59,5 +59,10 @@
   "showOverlay": "Tampilkan overlay",
   "hideOverlay": "Sembunyikan overlay",
   "hideShortcut": "Ctrl + Alt + H: sembunyikan / tampilkan overlay",
-  "hideShortcutUnavailable": "Ctrl + Alt + H tidak tersedia. Gunakan menu tray untuk sembunyikan / tampilkan."
+  "hideShortcutUnavailable": "Ctrl + Alt + H tidak tersedia. Gunakan menu tray untuk sembunyikan / tampilkan.",
+  "freePositioning": "Posisi bebas",
+  "moveOverlay": "Pindahkan Overlay SingAlong",
+  "finishMoving": "Selesai",
+  "dragOverlay": "Geser di sini untuk memindahkan",
+  "moveHelp": "Aktifkan posisi bebas, lalu tekan Pindahkan untuk membuka handle geser. Tekan Selesai atau Esc untuk mengunci kembali. Pemindahan nonaktif di Game Mode."
 }

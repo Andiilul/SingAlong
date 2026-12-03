@@ -71,6 +71,7 @@ SingAlong is in early development. Playback synchronization and fullscreen behav
 
 - **Background & Text:** adjust colors and opacity independently.
 - **Position:** select a monitor, choose horizontal and vertical anchors, and set padding from the screen edges. Zero padding places the panel at the selected edge; centered axes do not use padding.
+- **Free positioning:** enable the switch under Position, then click **Move SingAlong Overlay**. Drag the dedicated handle and click **Done** or press **Esc** to lock it again. Anchors and padding are disabled in this mode; moving is unavailable in Game Mode.
 - **Size:** adjust the main lyric font from 18–48 px and change panel width. The upcoming line uses a smaller font, and height follows the content. Reset sizes restores the defaults.
 - **Language:** switch between English and Bahasa Indonesia. The language selection is remembered after restarting; other appearance and position settings currently apply for the session.
 
@@ -107,6 +108,15 @@ Found incorrect lyrics, a timing issue, or an overlay problem? [Open an issue](h
 The [beta testing checklist (Indonesian)](BETA_TESTING.md) includes test scenarios, expected results, and a bug-report template.
 
 ## Changelog
+
+### 0.4.0 — December 3, 2026
+
+- Free positioning: unlock movement from settings, drag the dedicated handle, then lock it with Done or Esc. Anchors and padding are disabled while free positioning is enabled.
+- Monitor selection with fallback to the primary display when disconnected.
+- Lyric font size and panel width controls, automatic height, and size reset.
+- Ctrl + Alt + H and tray actions to hide or show the overlay without stopping synchronization.
+- Music-note indicator during intros and marked instrumental gaps.
+- App version displayed on the overlay.
 
 ### 0.3.1 — November 28, 2026
 

@@ -1,7 +1,7 @@
 {
   "name": "electron-singalong",
   "productName": "SingAlong",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "description": "Desktop lyrics overlay for Windows",
   "main": "main.js",
   "scripts": {

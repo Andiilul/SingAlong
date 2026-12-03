@@ -34,6 +34,22 @@ function formatTime(ms) {
 }
 
 window.addEventListener('DOMContentLoaded', () => {
+  const handle = document.getElementById('move-handle');
+  const stopDrag = () => ipcRenderer.send('stop-overlay-drag');
+  handle.addEventListener('pointerdown', event => {
+    if (event.button !== 0) return;
+    event.preventDefault();
+    handle.setPointerCapture(event.pointerId);
+    ipcRenderer.send('start-overlay-drag');
+  });
+  handle.addEventListener('pointerup', stopDrag);
+  handle.addEventListener('pointercancel', stopDrag);
+  handle.addEventListener('lostpointercapture', stopDrag);
+  window.addEventListener('blur', stopDrag);
+  document.getElementById('finish-moving').addEventListener('click', () => ipcRenderer.send('finish-overlay-move'));
+  window.addEventListener('keydown', event => {
+    if (event.key === 'Escape') ipcRenderer.send('finish-overlay-move');
+  });
   const lyrics = document.querySelector('main');
   new ResizeObserver(() => {
     const { left, top, right, bottom } = lyrics.getBoundingClientRect();
@@ -137,8 +153,12 @@ ipcRenderer.on('lyrics-hover', (_event, hovered) => {
   document.body.classList.toggle('lyrics-hovered', hovered);
 });
 
-ipcRenderer.on('overlay-state', (_event, { gameMode, fontSize, backgroundOpacity, textOpacity, textColor, reduceOpacityOnHover, backgroundColor, language, translations: messages }) => {
+ipcRenderer.on('overlay-state', (_event, { gameMode, moveMode, version, fontSize, backgroundOpacity, textOpacity, textColor, reduceOpacityOnHover, backgroundColor, language, translations: messages }) => {
   translations = messages;
+  document.getElementById('app-version').textContent = `SingAlong v${version}`;
+  document.getElementById('move-tools').hidden = !moveMode;
+  document.getElementById('move-handle').textContent = t('dragOverlay');
+  document.getElementById('finish-moving').textContent = t('finishMoving');
   document.documentElement.lang = language;
   document.querySelector('#game-notice strong').textContent = t('gameMode');
   document.querySelector('#game-notice p').textContent = t('gameSubtitle');
